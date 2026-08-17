@@ -30,8 +30,6 @@
   .side a.on{background:#202024;color:#fff;border-left-color:var(--magenta);font-weight:bold}
   .side a .n{flex:0 0 20px;font-size:11.5px;color:var(--side-soft);font-variant-numeric:tabular-nums}
   .side a.on .n{color:var(--magenta-soft)}
-  .side .wip{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;background:#3A2E36;
-    color:var(--magenta-soft);border-radius:4px;padding:1px 6px;margin-left:6px;align-self:center}
   .side .foot{padding:20px 22px 0;margin-top:18px;border-top:1px solid var(--side-line);
     font-size:12px;color:var(--side-soft);line-height:1.5}
 
@@ -75,8 +73,6 @@
     border-radius:0 10px 10px 0;padding:16px 20px;margin:20px 0}
   .cijfer .big{font-size:26px;font-weight:bold;letter-spacing:-.02em;line-height:1.2}
   .cijfer .cap{font-size:14px;color:var(--ink-soft);margin-top:4px;max-width:64ch}
-  .todo{border:1px dashed var(--magenta);background:var(--magenta-tint);border-radius:10px;
-    padding:14px 18px;margin:18px 0;font-size:14.5px;color:var(--magenta-dark)}
 
   /* bron-block */
   details.bron{margin:32px 0 6px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
@@ -215,11 +211,6 @@
   .rolerow{display:flex;gap:10px;flex-wrap:wrap}
   .rolerow input{flex:1 1 150px}
 
-  .banner{background:var(--magenta-tint);border:1px solid var(--magenta-soft);border-radius:10px;
-    padding:18px 22px;margin:0 0 26px}
-  .banner .bl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--magenta-dark);
-    font-weight:bold;display:block;margin-bottom:5px}
-  .banner p{margin:0;color:var(--ink-soft)}
   .refs{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px 22px 8px;margin:14px 0 24px}
   .refs .r{padding:15px 0;border-bottom:1px solid var(--line)}
   .refs .r:last-child{border-bottom:none}
@@ -356,9 +347,8 @@
   <div class="grp">Verdieping</div>
   <a href="#v1" class="nav"><span class="n">&#8250;</span>Onderbouwing</a>
   <a href="#v2" class="nav"><span class="n">&#8250;</span>Wat we niet zeggen</a>
-  <a href="#v3" class="nav"><span class="n">&#8250;</span>Verder lezen<span class="wip">wip</span></a>
 
-  <div class="foot">Werkversie. Theorie en tools zijn te gebruiken, de verdieping is nog in opbouw.</div>
+  <div class="foot">Werkversie.</div>
 </aside>
 
 <main class="main">
@@ -1702,28 +1692,6 @@
   </div>
 </div>
 
-<!-- ================= V3 VERDER LEZEN ================= -->
-<div class="panel" id="p-v3">
-  <div class="phead"><span class="eyebrow">Verdieping</span>
-    <h1>Verder lezen</h1>
-    <p class="sub">Voor wie dieper wil. Nog in opbouw.</p></div>
-  <div class="pbody">
-    <div class="banner"><span class="bl">Hier werken we nog aan</span>
-      <p>Deze pagina komt nog. Hieronder staat wat er komt te staan, zodat je kunt aangeven wat je mist.</p></div>
-
-    <h2>Wat hier komt</h2>
-    <ul class="plain">
-      <li>Leestips gesorteerd op hoeveel tijd je hebt: een artikel van tien minuten, een hoofdstuk van een uur, een boek voor de vakantie.</li>
-      <li>Aanvullende modellen die op dezelfde basis staan en die je kunt inzetten als een groep vastloopt.</li>
-      <li>Een trainersversie met meer achtergrond en werkvormen, apart van het deelnemersmateriaal.</li>
-      <li>Waar deze toolkit ophoudt: welke situaties er niet in staan en waar je dan terecht kunt.</li>
-    </ul>
-
-    <div class="todo">Nog te bepalen: hoe diep dit moet gaan voor stagiaires, en of de trainersversie hierin komt of een apart document wordt.</div>
-  </div>
-</div>
-
-
 <!-- ================= SITUATIES: PRINCIPES ================= -->
 <div class="panel" id="p-sitp">
   <div class="phead"><span class="eyebrow">Situaties</span>
@@ -2175,7 +2143,7 @@
 <script>
 /* ============ routing ============ */
 const PANELS=['start','th1','th2','th3','th4','th5','th6','th7','th8','th9',
-              'sit','sitp','t1','t2','t3','t4','t5','t6','t7','t8','t9','v1','v2','v3'];
+              'sit','sitp','t1','t2','t3','t4','t5','t6','t7','t8','t9','v1','v2'];
 function show(id){
   if(!PANELS.includes(id)) id='start';
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
@@ -2183,7 +2151,7 @@ function show(id){
   if(el) el.classList.add('on');
   document.querySelectorAll('.side a.nav').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
   const active=document.querySelector('.side a.nav.on'), t=document.getElementById('topTitle');
-  if(t&&active) t.textContent=active.textContent.replace('wip','').trim();
+  if(t&&active) t.textContent=active.textContent.trim();
   window.scrollTo(0,0);
   if(window.innerWidth<=980) toggleSide(false);
 }
