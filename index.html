@@ -6,30 +6,36 @@
 <title>Leiderschapstoolkit</title>
 <style>
   :root{
-    --magenta:#E5007D; --magenta-dark:#B00061; --magenta-tint:#FDEBF4; --magenta-soft:#F5B8D8;
-    --ink:#1C1C1E; --ink-soft:#46464B; --line:#E4E4E8; --paper:#FFFFFF; --bg:#F4F4F6;
-    --side:#17171A; --side-soft:#9A9AA2; --side-line:#2C2C31;
-    --bad:#C0392B; --bad-bg:#FBEAE8; --good:#1E8A5A; --good-bg:#E7F4EE; --neutral:#8A8A8E;
+    /* Green Office-palet, uit lib/theme.dart van de Flutter-app.
+       De variabelenamen heten nog magenta: dat is historisch, de waarden zijn saliegroen. */
+    --magenta:#5C7A5A; --magenta-dark:#47613F; --magenta-tint:#EDF3EC; --magenta-soft:#D0E3CF;
+    /* --ink-soft is donkerder dan de app's #7A6E66. Die haalt op wit nog 4,61:1,
+       maar op de warme vlakken (#F2EEE9, #EFEBE5) zakt hij naar ~4,2 en faalt AA. */
+    --ink:#1C1713; --ink-soft:#6B6057; --line:#E4DDD6; --paper:#FFFFFF; --bg:#F7F4F0;
+    /* De zijbalk is licht en warm in plaats van donker. --side-soft is bewust
+       donkerder dan de app's #7A6E66: die haalt op deze achtergrond maar 4,16:1. */
+    --side:#EFEBE5; --side-soft:#6B6057; --side-line:#E4DDD6;
+    --bad:#C0392B; --bad-bg:#F7EDEB; --good:#3F6B45; --good-bg:#EDF3EC; --neutral:#6B6057;
     --sw:274px;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);
+  body{margin:0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);
     line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
 
   /* ---------- shell ---------- */
   .side{position:fixed;top:0;left:0;bottom:0;width:var(--sw);background:var(--side);
-    color:#fff;overflow-y:auto;z-index:50;padding-bottom:34px}
+    color:var(--ink);overflow-y:auto;z-index:50;padding-bottom:34px}
   .side .brand{padding:26px 22px 20px;border-bottom:1px solid var(--side-line)}
-  .side .brand .bt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--magenta-soft);font-weight:bold}
+  .side .brand .bt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--magenta-dark);font-weight:bold}
   .side .brand .bn{font-size:19px;font-weight:bold;line-height:1.22;margin-top:6px;letter-spacing:-.01em}
   .side .grp{padding:22px 22px 7px;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;
     color:var(--side-soft);font-weight:bold}
-  .side a{display:flex;align-items:baseline;gap:9px;padding:8px 22px;color:#D6D6DB;text-decoration:none;
+  .side a{display:flex;align-items:baseline;gap:9px;padding:8px 22px;color:var(--ink);text-decoration:none;
     font-size:13.8px;line-height:1.35;border-left:3px solid transparent}
-  .side a:hover{background:#202024;color:#fff}
-  .side a.on{background:#202024;color:#fff;border-left-color:var(--magenta);font-weight:bold}
+  .side a:hover{background:#E4DDD6;color:var(--ink)}
+  .side a.on{background:var(--magenta-tint);color:var(--magenta-dark);border-left-color:var(--magenta);font-weight:bold}
   .side a .n{flex:0 0 20px;font-size:11.5px;color:var(--side-soft);font-variant-numeric:tabular-nums}
-  .side a.on .n{color:var(--magenta-soft)}
+  .side a.on .n{color:var(--magenta-dark)}
   .side .foot{padding:20px 22px 0;margin-top:18px;border-top:1px solid var(--side-line);
     font-size:12px;color:var(--side-soft);line-height:1.5}
 
@@ -42,7 +48,7 @@
   .panel{display:none}
   .panel.on{display:block}
   .phead{padding:46px 0 6px}
-  .phead .eyebrow{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--magenta);font-weight:bold}
+  .phead .eyebrow{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--magenta-dark);font-weight:bold}
   .phead h1{font-size:34px;line-height:1.13;margin:8px 0 12px;letter-spacing:-.018em}
   .phead .sub{font-size:17.5px;color:var(--ink-soft);max-width:62ch;margin:0}
   .pbody{padding:20px 0 0}
@@ -54,7 +60,7 @@
   ul.plain li{margin-bottom:7px}
   ol.steps{max-width:68ch;padding-left:22px;margin:0 0 15px}
   ol.steps li{margin-bottom:10px}
-  a.inl{color:var(--magenta);text-decoration:none;border-bottom:1px solid var(--magenta-soft)}
+  a.inl{color:var(--magenta-dark);text-decoration:none;border-bottom:1px solid var(--magenta-soft)}
   a.inl:hover{border-bottom-color:var(--magenta)}
 
   .callout{border-left:4px solid var(--magenta);background:var(--magenta-tint);
@@ -79,7 +85,7 @@
   details.bron summary{cursor:pointer;list-style:none;padding:15px 20px;font-size:14px;font-weight:bold;
     color:var(--ink-soft);display:flex;align-items:center;gap:9px}
   details.bron summary::-webkit-details-marker{display:none}
-  details.bron summary::before{content:"›";color:var(--magenta);font-size:19px;line-height:1;transform:rotate(0);transition:transform .15s}
+  details.bron summary::before{content:"›";color:var(--magenta-dark);font-size:19px;line-height:1;transform:rotate(0);transition:transform .15s}
   details.bron[open] summary::before{transform:rotate(90deg)}
   details.bron .bb{padding:2px 20px 18px 20px;border-top:1px solid var(--line);font-size:14.5px}
   details.bron .bb p{margin:12px 0 0;color:var(--ink-soft)}
@@ -87,7 +93,7 @@
   details.bron .src .t{font-weight:bold;font-size:14px;color:var(--ink)}
   details.bron .src .d{font-size:13.5px;color:var(--ink-soft);margin-top:2px}
   details.bron .waarsch{margin-top:14px;background:var(--bad-bg);border-radius:8px;padding:12px 15px;
-    font-size:13.8px;color:#8E2B21}
+    font-size:13.8px;color:#8E3A2B}
   details.bron .waarsch b{color:var(--bad)}
 
   figure{margin:26px 0 30px;background:var(--paper);border:1px solid var(--line);
@@ -99,8 +105,8 @@
   .flow .box{flex:1 1 200px;border-radius:10px;padding:16px 18px;font-size:14.5px;line-height:1.5}
   .flow .box .bt{font-weight:bold;font-size:14px;display:block;margin-bottom:6px}
   .box.need{background:var(--magenta-tint);border:1px solid var(--magenta-soft)}
-  .box.up{background:var(--good-bg);border:1px solid #B9E0CD}
-  .box.down{background:var(--bad-bg);border:1px solid #F0C4BE}
+  .box.up{background:var(--good-bg);border:1px solid #C8DDC6}
+  .box.down{background:var(--bad-bg);border:1px solid #E8C4BD}
   .box.up .bt{color:var(--good)} .box.down .bt{color:var(--bad)} .box.need .bt{color:var(--magenta-dark)}
 
   .quotes .q{border-left:3px solid var(--magenta);padding:2px 0 2px 15px;margin-bottom:13px;
@@ -127,8 +133,8 @@
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:12px;margin:18px 0 10px}
   .cards a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px;
     padding:17px 19px;text-decoration:none;color:var(--ink)}
-  .cards a:hover{border-color:var(--magenta);box-shadow:0 2px 10px rgba(229,0,125,.08)}
-  .cards .cn{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta);font-weight:bold}
+  .cards a:hover{border-color:var(--magenta);box-shadow:0 2px 10px rgba(92,122,90,.10)}
+  .cards .cn{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta-dark);font-weight:bold}
   .cards .ct2{font-weight:bold;font-size:16px;margin:5px 0 3px}
   .cards .cd{font-size:13.5px;color:var(--ink-soft);line-height:1.45}
 
@@ -136,29 +142,29 @@
   label.fld{display:block;font-size:13.5px;font-weight:bold;margin:16px 0 6px}
   textarea,input[type=text],input[type=number],select{
     width:100%;font-family:inherit;font-size:14.5px;border:1px solid var(--line);
-    border-radius:8px;padding:10px 12px;resize:vertical;color:var(--ink);background:#FCFCFD}
+    border-radius:8px;padding:10px 12px;resize:vertical;color:var(--ink);background:var(--paper)}
   textarea:focus,input:focus,select:focus{outline:2px solid var(--magenta);outline-offset:-1px;border-color:var(--magenta)}
   .hint{font-size:13px;color:var(--neutral);margin:5px 0 0;max-width:68ch}
 
   .scanrow{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:16px 18px;margin-bottom:10px}
   .scanhead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
   .scanhead .letter{flex:0 0 30px;height:30px;width:30px;border-radius:6px;background:var(--magenta-tint);
-    color:var(--magenta);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:15px}
+    color:var(--magenta-dark);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:15px}
   .scanhead .nm{font-weight:bold;font-size:15.5px}
   .scanhead .q{font-size:13px;color:var(--neutral);margin-left:auto;text-align:right}
   .choices{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
   .choices label{flex:1 1 120px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;
     font-size:13.5px;cursor:pointer;text-align:center;color:var(--ink-soft);user-select:none;background:#fff}
   .choices input{position:absolute;opacity:0;pointer-events:none}
-  .choices label:hover{border-color:var(--neutral)}
+  .choices label:hover{border-color:var(--magenta)}
   label.sel-threat:has(input:checked){border-color:var(--bad);background:var(--bad-bg);color:var(--bad);font-weight:bold}
-  label.sel-neutral:has(input:checked){border-color:var(--neutral);background:#EFEFF2;color:var(--ink);font-weight:bold}
+  label.sel-neutral:has(input:checked){border-color:var(--neutral);background:#F2EEE9;color:var(--ink);font-weight:bold}
   label.sel-reward:has(input:checked){border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:bold}
 
   .bars{margin:6px 0 0}
   .bar{display:flex;align-items:center;gap:10px;margin-bottom:7px;font-size:13.5px}
   .bar .lbl{flex:0 0 92px;color:var(--ink-soft)}
-  .bar .track{flex:1;height:10px;background:#EAEAEE;border-radius:5px;position:relative}
+  .bar .track{flex:1;height:10px;background:#E4DDD6;border-radius:5px;position:relative}
   .bar .fill{position:absolute;top:0;bottom:0;border-radius:5px;transition:all .25s ease}
   .bar .val{flex:0 0 74px;text-align:right;font-size:12.5px;color:var(--ink-soft)}
 
@@ -172,7 +178,7 @@
   button{font-family:inherit;font-size:14.5px;border-radius:8px;padding:10px 17px;cursor:pointer;border:1px solid var(--magenta)}
   button.primary{background:var(--magenta);color:#fff}
   button.primary:hover{background:var(--magenta-dark);border-color:var(--magenta-dark)}
-  button.ghost{background:#fff;color:var(--magenta)}
+  button.ghost{background:#fff;color:var(--magenta-dark)}
   button.ghost:hover{background:var(--magenta-tint)}
   button.small{font-size:13.5px;padding:7px 13px}
   .toast{font-size:13.5px;color:var(--good);opacity:0;transition:opacity .2s}
@@ -187,16 +193,16 @@
   .tred .tt{font-weight:bold;font-size:15.5px}
   .tred .tdsc{font-size:14px;color:var(--ink-soft);margin-top:2px}
   .tred .nr{flex-basis:44px}
-  .tred.t1 .nr{background:#DFA9C6} .tred.t2 .nr{background:#E85AA0}
-  .tred.t3 .nr{background:#C40069} .tred.t4 .nr{background:#8F004F}
+  .tred.t1 .nr{background:#5C7A5A} .tred.t2 .nr{background:#4E6A4C}
+  .tred.t3 .nr{background:#40573E} .tred.t4 .nr{background:#324430}
   .tussen{margin:0 0 6px 0;padding:11px 16px 11px 58px;
-    background:#FAFAFC;border-left:3px solid var(--magenta-soft);border-radius:0 8px 8px 0;font-size:14px;color:var(--ink-soft)}
+    background:#F2EEE9;border-left:3px solid var(--magenta-soft);border-radius:0 8px 8px 0;font-size:14px;color:var(--ink-soft)}
   .tussen b{color:var(--magenta-dark);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
     display:block;margin-bottom:3px}
   .terug{background:var(--bad-bg);border-radius:9px;padding:15px 18px;margin:20px 0}
   .terug .sl{color:var(--bad);display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
     font-weight:bold;margin-bottom:6px}
-  .terug ul{margin:0;padding-left:20px;font-size:14.5px;color:#8E2B21}
+  .terug ul{margin:0;padding-left:20px;font-size:14.5px;color:#8E3A2B}
   .terug li{margin-bottom:5px}
 
   table.uren{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
@@ -207,7 +213,7 @@
   table.uren td.calc{font-weight:bold;white-space:nowrap;font-size:13.5px}
   table.uren .del{border:none;background:none;color:var(--neutral);font-size:17px;cursor:pointer;padding:2px 6px}
   table.uren .del:hover{color:var(--bad)}
-  .vul-low{color:var(--bad)} .vul-ok{color:var(--good)} .vul-high{color:#A87400}
+  .vul-low{color:var(--bad)} .vul-ok{color:var(--good)} .vul-high{color:#8A6A3F}
   .rolerow{display:flex;gap:10px;flex-wrap:wrap}
   .rolerow input{flex:1 1 150px}
 
@@ -218,14 +224,14 @@
   .refs .rs{font-size:13.5px;color:var(--neutral);margin-top:2px}
   .refs .rw{font-size:14px;color:var(--ink-soft);margin-top:6px}
   .refs .rw b{color:var(--magenta-dark)}
-  .refs .rl{font-size:13.5px;color:#8E2B21;margin-top:5px}
+  .refs .rl{font-size:13.5px;color:#8E3A2B;margin-top:5px}
 
 
   /* ---------- situaties ---------- */
   .filterbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px;align-items:center}
   .filterbar button.fb{border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);
     border-radius:20px;padding:7px 15px;font-size:13.5px;cursor:pointer}
-  .filterbar button.fb:hover{border-color:var(--magenta);color:var(--magenta)}
+  .filterbar button.fb:hover{border-color:var(--magenta);color:var(--magenta-dark)}
   .filterbar button.fb.on{background:var(--magenta);border-color:var(--magenta);color:#fff;font-weight:bold}
   .zoekwrap{margin:12px 0 18px}
   .zoekwrap input{max-width:420px}
@@ -249,7 +255,7 @@
   .wegterug{margin-top:18px;background:var(--good-bg);border-radius:9px;padding:14px 17px}
   .wegterug .sl{color:var(--good)}
   .wegterug p{margin:0;font-size:14.8px}
-  .zin{background:#FAFAFC;border-left:3px solid var(--magenta-soft);border-radius:0 7px 7px 0;
+  .zin{background:#F2EEE9;border-left:3px solid var(--magenta-soft);border-radius:0 7px 7px 0;
     padding:11px 15px;margin:0 0 8px;font-size:14.8px}
   .skoppel{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--neutral)}
   .kompas{counter-reset:kp;margin:20px 0 10px}
@@ -269,8 +275,8 @@
   @media(max-width:980px){
     :root{--sw:0px}
     .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:40;
-      background:var(--side);color:#fff;padding:12px 18px}
-    .topbar button.burger{background:none;border:1px solid #3A3A40;color:#fff;border-radius:7px;
+      background:var(--side);color:var(--ink);padding:12px 18px}
+    .topbar button.burger{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;
       padding:6px 11px;font-size:17px;line-height:1}
     .topbar .tt{font-size:15px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .side{transform:translateX(-100%);transition:transform .22s ease;width:290px}
@@ -723,36 +729,36 @@
     <figure>
       <svg viewBox="0 0 740 352" role="img" aria-label="Alleen bolletjes leidt tot ontkoppeling, voldoende kruisjes stopt het gedrag">
         <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
-          <path d="M0,0 L10,5 L0,10 z" fill="#A9A9AE"/></marker></defs>
-        <text x="180" y="22" text-anchor="middle" font-family="Arial" font-size="14.5" font-weight="bold" fill="#1C1C1E">Alleen bolletjes</text>
-        <g stroke="#C6C6CB" stroke-width="1.5" marker-end="url(#ar)" fill="none">
+          <path d="M0,0 L10,5 L0,10 z" fill="#B0A49A"/></marker></defs>
+        <text x="180" y="22" text-anchor="middle" font-family="Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="bold" fill="#1C1713">Alleen bolletjes</text>
+        <g stroke="#D9D0C8" stroke-width="1.5" marker-end="url(#ar)" fill="none">
           <line x1="180" y1="150" x2="180" y2="84"/><line x1="212" y1="169" x2="251" y2="192"/>
           <line x1="212" y1="131" x2="251" y2="108"/><line x1="180" y1="190" x2="180" y2="256"/>
           <line x1="148" y1="169" x2="109" y2="192"/><line x1="148" y1="131" x2="109" y2="108"/></g>
-        <circle cx="180" cy="170" r="35" fill="#FDEBF4" stroke="#E5007D" stroke-width="2"/>
-        <text x="180" y="166" text-anchor="middle" font-family="Arial" font-size="11" fill="#B00061" font-weight="bold">twijfelt,</text>
-        <text x="180" y="180" text-anchor="middle" font-family="Arial" font-size="11" fill="#B00061" font-weight="bold">kijkt rond</text>
-        <g fill="#46464B"><circle cx="180" cy="70" r="15"/><circle cx="267" cy="120" r="15"/><circle cx="267" cy="220" r="15"/>
+        <circle cx="180" cy="170" r="35" fill="#EDF3EC" stroke="#5C7A5A" stroke-width="2"/>
+        <text x="180" y="166" text-anchor="middle" font-family="Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11" fill="#47613F" font-weight="bold">twijfelt,</text>
+        <text x="180" y="180" text-anchor="middle" font-family="Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11" fill="#47613F" font-weight="bold">kijkt rond</text>
+        <g fill="#7A6E66"><circle cx="180" cy="70" r="15"/><circle cx="267" cy="120" r="15"/><circle cx="267" cy="220" r="15"/>
           <circle cx="180" cy="270" r="15"/><circle cx="93" cy="220" r="15"/><circle cx="93" cy="120" r="15"/></g>
-        <rect x="48" y="300" width="264" height="38" rx="8" fill="#FBEAE8"/>
-        <text x="180" y="316" text-anchor="middle" font-family="Arial" font-size="12.5" fill="#C0392B" font-weight="bold">Het gedrag wordt de norm</text>
-        <text x="180" y="331" text-anchor="middle" font-family="Arial" font-size="11.5" fill="#C0392B">hij schiet dieper in de ontkoppeling</text>
-        <line x1="370" y1="44" x2="370" y2="336" stroke="#E2E2E6" stroke-width="1"/>
-        <text x="560" y="22" text-anchor="middle" font-family="Arial" font-size="14.5" font-weight="bold" fill="#1C1C1E">Voldoende kruisjes</text>
-        <g stroke="#C6C6CB" stroke-width="1.5" marker-end="url(#ar)" fill="none">
+        <rect x="48" y="300" width="264" height="38" rx="8" fill="#F7EDEB"/>
+        <text x="180" y="316" text-anchor="middle" font-family="Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#C0392B" font-weight="bold">Het gedrag wordt de norm</text>
+        <text x="180" y="331" text-anchor="middle" font-family="Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#C0392B">hij schiet dieper in de ontkoppeling</text>
+        <line x1="370" y1="44" x2="370" y2="336" stroke="#E4DDD6" stroke-width="1"/>
+        <text x="560" y="22" text-anchor="middle" font-family="Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="bold" fill="#1C1713">Voldoende kruisjes</text>
+        <g stroke="#D9D0C8" stroke-width="1.5" marker-end="url(#ar)" fill="none">
           <line x1="560" y1="150" x2="560" y2="84"/><line x1="592" y1="169" x2="631" y2="192"/>
           <line x1="592" y1="131" x2="631" y2="108"/><line x1="560" y1="190" x2="560" y2="256"/>
           <line x1="528" y1="169" x2="489" y2="192"/><line x1="528" y1="131" x2="489" y2="108"/></g>
-        <circle cx="560" cy="170" r="35" fill="#FDEBF4" stroke="#E5007D" stroke-width="2"/>
-        <text x="560" y="166" text-anchor="middle" font-family="Arial" font-size="11" fill="#B00061" font-weight="bold">twijfelt,</text>
-        <text x="560" y="180" text-anchor="middle" font-family="Arial" font-size="11" fill="#B00061" font-weight="bold">kijkt rond</text>
-        <g fill="#46464B"><circle cx="560" cy="70" r="15"/><circle cx="473" cy="220" r="15"/></g>
-        <g stroke="#1E8A5A" stroke-width="4.5" stroke-linecap="round">
+        <circle cx="560" cy="170" r="35" fill="#EDF3EC" stroke="#5C7A5A" stroke-width="2"/>
+        <text x="560" y="166" text-anchor="middle" font-family="Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11" fill="#47613F" font-weight="bold">twijfelt,</text>
+        <text x="560" y="180" text-anchor="middle" font-family="Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11" fill="#47613F" font-weight="bold">kijkt rond</text>
+        <g fill="#7A6E66"><circle cx="560" cy="70" r="15"/><circle cx="473" cy="220" r="15"/></g>
+        <g stroke="#4A7A52" stroke-width="4.5" stroke-linecap="round">
           <path d="M639 112 l16 16 M655 112 l-16 16"/><path d="M639 212 l16 16 M655 212 l-16 16"/>
           <path d="M552 262 l16 16 M568 262 l-16 16"/><path d="M465 112 l16 16 M481 112 l-16 16"/></g>
-        <rect x="428" y="300" width="264" height="38" rx="8" fill="#E7F4EE"/>
-        <text x="560" y="316" text-anchor="middle" font-family="Arial" font-size="12.5" fill="#1E8A5A" font-weight="bold">Het gedrag krijgt geen voet aan de grond</text>
-        <text x="560" y="331" text-anchor="middle" font-family="Arial" font-size="11.5" fill="#1E8A5A">de twijfel blijft staan waar hij hoort</text>
+        <rect x="428" y="300" width="264" height="38" rx="8" fill="#EDF3EC"/>
+        <text x="560" y="316" text-anchor="middle" font-family="Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#4A7A52" font-weight="bold">Het gedrag krijgt geen voet aan de grond</text>
+        <text x="560" y="331" text-anchor="middle" font-family="Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4A7A52">de twijfel blijft staan waar hij hoort</text>
       </svg>
       <figcaption>Het eerste moment. Wat iemand in die halve seconde terugkrijgt, bepaalt of het gedrag zich vastzet.</figcaption>
     </figure>
@@ -790,17 +796,17 @@
 
     <figure>
       <svg viewBox="0 0 740 210" role="img" aria-label="Tijdlijn: de norm schuift op bij elke afwijking zonder gevolg">
-        <line x1="55" y1="150" x2="695" y2="150" stroke="#D8D8DD" stroke-width="2"/>
-        <text x="55" y="182" font-family="Arial" font-size="12" fill="#8A8A8E">week 1</text>
-        <text x="640" y="182" font-family="Arial" font-size="12" fill="#8A8A8E">week 8</text>
-        <g font-family="Arial" font-size="11.5" fill="#46464B" text-anchor="middle">
-          <circle cx="110" cy="150" r="7" fill="#E5007D"/><text x="110" y="128">iemand te laat</text><text x="110" y="115" fill="#8A8A8E">geen reactie</text>
-          <circle cx="255" cy="150" r="7" fill="#E5007D"/><text x="255" y="128">twee te laat</text><text x="255" y="115" fill="#8A8A8E">valt al minder op</text>
-          <circle cx="410" cy="150" r="7" fill="#E5007D"/><text x="410" y="128">niets ingeleverd</text><text x="410" y="115" fill="#8A8A8E">"ach, druk"</text>
-          <circle cx="570" cy="150" r="7" fill="#E5007D"/><text x="570" y="128">halve groep haakt af</text><text x="570" y="115" fill="#8A8A8E">nu is het de norm</text>
+        <line x1="55" y1="150" x2="695" y2="150" stroke="#D9D0C8" stroke-width="2"/>
+        <text x="55" y="182" font-family="Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="12" fill="#7A6E66">week 1</text>
+        <text x="640" y="182" font-family="Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="12" fill="#7A6E66">week 8</text>
+        <g font-family="Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#7A6E66" text-anchor="middle">
+          <circle cx="110" cy="150" r="7" fill="#5C7A5A"/><text x="110" y="128">iemand te laat</text><text x="110" y="115" fill="#7A6E66">geen reactie</text>
+          <circle cx="255" cy="150" r="7" fill="#5C7A5A"/><text x="255" y="128">twee te laat</text><text x="255" y="115" fill="#7A6E66">valt al minder op</text>
+          <circle cx="410" cy="150" r="7" fill="#5C7A5A"/><text x="410" y="128">niets ingeleverd</text><text x="410" y="115" fill="#7A6E66">"ach, druk"</text>
+          <circle cx="570" cy="150" r="7" fill="#5C7A5A"/><text x="570" y="128">halve groep haakt af</text><text x="570" y="115" fill="#7A6E66">nu is het de norm</text>
         </g>
         <path d="M60 96 Q 380 96 690 60" stroke="#C0392B" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
-        <text x="690" y="50" text-anchor="end" font-family="Arial" font-size="12" font-weight="bold" fill="#C0392B">de grens van wat normaal is schuift mee</text>
+        <text x="690" y="50" text-anchor="end" font-family="Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#C0392B">de grens van wat normaal is schuift mee</text>
       </svg>
       <figcaption>Het langere proces. Geen enkele stap is raar. Het geheel wel.</figcaption>
     </figure>
