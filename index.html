@@ -18,6 +18,9 @@
     --bad:#C0392B; --bad-bg:#F7EDEB; --good:#3F6B45; --good-bg:#EDF3EC; --neutral:#6B6057;
     --sw:274px;
   }
+  .skiplink{position:absolute;left:-9999px;top:0;z-index:100;background:var(--magenta);color:#fff;
+    padding:12px 18px;border-radius:0 0 10px 0;font-weight:bold;text-decoration:none}
+  .skiplink:focus{left:0}
   *{box-sizing:border-box}
   body{margin:0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);
     line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
@@ -304,6 +307,7 @@
 </style>
 </head>
 <body>
+  <a class="skiplink" href="#inhoud">Ga direct naar de inhoud</a>
 
 <div class="topbar">
   <button class="burger" onclick="toggleSide()" aria-label="Menu">&#9776;</button>
@@ -311,7 +315,7 @@
 </div>
 <div class="scrim" id="scrim" onclick="toggleSide(false)"></div>
 
-<aside class="side" id="side">
+<nav class="side" id="side" aria-label="Hoofdnavigatie">
   <div class="brand">
     <div class="bt">Toolkit</div>
     <div class="bn">Leidinggeven aan een groep studenten</div>
@@ -355,9 +359,9 @@
   <a href="#v2" class="nav"><span class="n">&#8250;</span>Wat we niet zeggen</a>
 
   <div class="foot">Werkversie.</div>
-</aside>
+</nav>
 
-<main class="main">
+<main class="main" id="inhoud">
 <div class="inner">
 
 <!-- ================= START ================= -->
@@ -1158,7 +1162,7 @@
     <label class="fld" for="herformuleer">Je aankondiging, opnieuw</label>
     <textarea id="herformuleer" rows="3" placeholder="Schrijf hem uit zoals je hem gaat zeggen. Kun je hem niet opschrijven, dan is hij nog niet af."></textarea>
     <div class="btnrow"><button class="primary small" onclick="copyCheck()">Kopieer als tekst</button>
-      <span class="toast" id="toastA">Gekopieerd</span></div>
+      <span class="toast" id="toastA" role="status" aria-live="polite">Gekopieerd</span></div>
 
     <h2 style="margin-top:40px">B. Situatiescan (achteraf)</h2>
     <p class="hint" style="margin-bottom:16px">Voor als er iets is gebeurd en je niet goed weet wat.</p>
@@ -1182,7 +1186,7 @@
 
     <div class="btnrow"><button class="primary small" onclick="copyScan()">Kopieer als tekst</button>
       <button class="ghost small" onclick="resetScan()">Leegmaken</button>
-      <span class="toast" id="toastB">Gekopieerd</span></div>
+      <span class="toast" id="toastB" role="status" aria-live="polite">Gekopieerd</span></div>
   </div>
 </div>
 
@@ -1192,6 +1196,7 @@
     <h1>Trap van eigenaarschap</h1>
     <p class="sub">Vier niveaus. Bepalen waar iemand staat en wat jouw volgende zet is. Hoort bij <a class="inl" href="#th8">hoofdstuk 08</a>.</p></div>
   <div class="pbody">
+    <div class="note"><b>Gebruik een aanduiding, geen naam.</b> Zet hier bijvoorbeeld <i>student 1</i> of alleen initialen, en houd zelf bij wie wie is. Zo staat er geen persoonsgegeven in je browser of in de tekst die je kopieert en doorstuurt.</div>
     <p>Eigenaarschap is geen knop die aan of uit staat, het is een trap met vier treden. Iemand twee treden hoger tillen dan waar hij staat werkt niet, want dan valt hij terug. Op dezelfde trede laten hangen werkt ook niet, want dan verveelt hij zich en haakt hij af.</p>
 
     <p>Je bepaalt dus per persoon en per taak waar iemand staat, en je zet één trede tegelijk. Let op: iemand kan op verschillende taken op verschillende treden staan. Dat is normaal.</p>
@@ -1245,7 +1250,7 @@
     <div class="btnrow">
       <button class="ghost small" onclick="addTrap()">Student toevoegen</button>
       <button class="primary small" onclick="copyTrap()">Kopieer als tekst</button>
-      <span class="toast" id="toastT">Gekopieerd</span></div>
+      <span class="toast" id="toastT" role="status" aria-live="polite">Gekopieerd</span></div>
 
     <div class="note" style="margin-top:26px"><strong>Let op bij trede 3 en 4.</strong> Sterk eigenaarschap over een eigen stuk kan omslaan in het verdedigen van dat stuk. Merk je dat iemand zijn deel gaat afschermen voor de rest, dan is de zet niet minder ruimte geven maar hem medeverantwoordelijk maken voor het geheel. Dat is precies de sprong van 3 naar 4.</div>
   </div>
@@ -1271,7 +1276,7 @@
     <textarea id="kvafspraak" rows="2" placeholder="Waar mogen ze je op aanspreken, en hoe laten ze je dat weten?"></textarea>
 
     <div class="btnrow"><button class="primary small" onclick="copyKV()">Kopieer als tekst</button>
-      <span class="toast" id="toastK">Gekopieerd</span></div>
+      <span class="toast" id="toastK" role="status" aria-live="polite">Gekopieerd</span></div>
 
     <div class="note" style="margin-top:26px"><strong>Waarom je dit met de groep doet:</strong> je geeft er status mee weg. Hardop zeggen waar jij niet goed in bent, maakt het voor hen veilig om dat ook te doen. Dat is relatedness en fairness in één beweging, en het kost je niets.</div>
 
@@ -1312,7 +1317,7 @@
     <p class="hint">Zeg dit pas nadat zij hun antwoorden hebben gegeven, en leg uit waarom het vastligt.</p>
 
     <div class="btnrow"><button class="primary small" onclick="copyW()">Kopieer als tekst</button>
-      <span class="toast" id="toastW">Gekopieerd</span></div>
+      <span class="toast" id="toastW" role="status" aria-live="polite">Gekopieerd</span></div>
 
     <div class="callout" style="margin-top:28px"><span class="lab">Wat je hierna doet</span>
       <p>Schrijf de afspraken op, deel ze, en verwijs er de eerste keer dat het misgaat direct naar. Een afspraak waar je bij de eerste overtreding niets mee doet, is vanaf dat moment geen afspraak meer. Dat eerste moment is precies het moment uit hoofdstuk 05.</p></div>
@@ -1325,6 +1330,7 @@
     <h1>Uren en contactfrequentie</h1>
     <p class="sub">Zien of je genoeg werk meegeeft, en hoe vaak je ertussen zit om het top of mind te houden.</p></div>
   <div class="pbody">
+    <div class="note"><b>Gebruik een aanduiding, geen naam.</b> Zet hier bijvoorbeeld <i>student 1</i> of alleen initialen, en houd zelf bij wie wie is. Zo staat er geen persoonsgegeven in je browser of in de tekst die je kopieert en doorstuurt.</div>
     <p>Dit is de tool waarmee je het vaakst een probleem voorkomt dat je anders pas in week zes ziet. Na elke bijeenkomst stel je jezelf één vraag: heb ik genoeg meegegeven om de week van deze student mee te vullen?</p>
 
     <div class="callout"><span class="lab">De tegenintuïtieve regel</span>
@@ -1355,7 +1361,7 @@
     </div>
     <div class="btnrow"><button class="ghost small" onclick="addUren()">Student toevoegen</button>
       <button class="primary small" onclick="copyUren()">Kopieer als tekst</button>
-      <span class="toast" id="toastU">Gekopieerd</span></div>
+      <span class="toast" id="toastU" role="status" aria-live="polite">Gekopieerd</span></div>
     <p class="hint" id="urenhint" style="margin-top:14px"></p>
 
     <h2>Contactfrequentie</h2>
@@ -1372,7 +1378,7 @@
     <textarea id="c4" rows="2" placeholder="Denk aan wie laag zit in de urenverdeling, of wie laag staat op de trap van eigenaarschap."></textarea>
 
     <div class="btnrow"><button class="primary small" onclick="copyContact()">Kopieer als tekst</button>
-      <span class="toast" id="toastC">Gekopieerd</span></div>
+      <span class="toast" id="toastC" role="status" aria-live="polite">Gekopieerd</span></div>
 
     <div class="note" style="margin-top:26px"><strong>Let op de bovengrens.</strong> Uitdagend werk levert motivatie op én vermoeidheid. Dat gaat samen op, het is geen gratis winst. Studenten hebben daarnaast andere vakken, bijbanen en geen uitknop. Vul de week, maar tel wat er al in zit.</div>
 
@@ -1413,7 +1419,7 @@
     <div id="rolrows"></div>
     <div class="btnrow"><button class="ghost small" onclick="addRol()">Rol toevoegen</button>
       <button class="primary small" onclick="copyRol()">Kopieer als tekst</button>
-      <span class="toast" id="toastR">Gekopieerd</span></div>
+      <span class="toast" id="toastR" role="status" aria-live="polite">Gekopieerd</span></div>
 
     <h2>Niet zelf voor het bord blijven staan</h2>
     <p>Wie voor de groep staat is op dat moment eigenaar. Sta er dus niet de hele tijd zelf. Laat hen uittekenen, presenteren, uitleggen en samenvatten.</p>
@@ -1461,7 +1467,7 @@
     <textarea id="v7" rows="5" placeholder="Schrijf het nu uit zoals je het in de eerste bijeenkomst gaat zeggen. Lees het hardop terug. Hapert het, dan klopt er iets niet."></textarea>
 
     <div class="btnrow"><button class="primary small" onclick="copyV()">Kopieer als tekst</button>
-      <span class="toast" id="toastV">Gekopieerd</span></div>
+      <span class="toast" id="toastV" role="status" aria-live="polite">Gekopieerd</span></div>
 
     <div class="callout" style="margin-top:28px"><span class="lab">Daarna</span>
       <p>Zet in je agenda wanneer je dit verhaal opnieuw vertelt. Halverwege, en op het moment dat het tegenzit. Dat tweede moment is het belangrijkste.</p></div>
@@ -1764,7 +1770,7 @@
       <button class="fb" data-f="D" onclick="filterSit('D',this)">Duidelijkheid en eigenaarschap</button>
     </div>
     <div class="zoekwrap">
-      <input type="text" id="sitzoek" placeholder="Zoek op wat je ziet, bijvoorbeeld: te laat, defensief, oneerlijk, stil" oninput="filterSit()">
+      <input type="text" id="sitzoek" aria-label="Zoek in de situaties" placeholder="Zoek op wat je ziet, bijvoorbeeld: te laat, defensief, oneerlijk, stil" oninput="filterSit()">
     </div>
     <p class="telling" id="sittel"></p>
 
@@ -2083,7 +2089,7 @@
     <textarea id="g7" rows="2"></textarea>
 
     <div class="btnrow"><button class="primary small" onclick="copyG()">Kopieer als tekst</button>
-      <span class="toast" id="toastG">Gekopieerd</span></div>
+      <span class="toast" id="toastG" role="status" aria-live="polite">Gekopieerd</span></div>
 
     <h2>Check achteraf</h2>
     <div id="kcheck">
@@ -2139,7 +2145,7 @@
     <p class="hint">Deze vraag is de hele tool. Wat je hier opschrijft, moet je vooraf zeggen.</p>
 
     <div class="btnrow"><button class="primary small" onclick="copyL()">Kopieer als tekst</button>
-      <span class="toast" id="toastL">Gekopieerd</span></div>
+      <span class="toast" id="toastL" role="status" aria-live="polite">Gekopieerd</span></div>
   </div>
 </div>
 
@@ -2194,12 +2200,12 @@ const DOMEINEN=[
 DOMEINEN.forEach((d,i)=>{
   const el=document.createElement('div'); el.className='scanrow';
   el.innerHTML='<div class="scanhead"><span class="letter">'+d.l+'</span><span class="nm">'+d.nm+'</span><span class="q">'+d.q+'</span></div>'+
-  '<div class="choices">'+
+  '<div class="choices" role="radiogroup" aria-label="'+d.nm+': '+d.q+'">'+
     '<label class="sel-threat"><input type="radio" name="d'+i+'" value="-1" onchange="draw()"><span>Bedreigd</span></label>'+
     '<label class="sel-neutral"><input type="radio" name="d'+i+'" value="0" onchange="draw()"><span>Neutraal</span></label>'+
     '<label class="sel-reward"><input type="radio" name="d'+i+'" value="1" onchange="draw()"><span>Versterkt</span></label>'+
   '</div>'+
-  '<textarea id="n'+i+'" rows="2" placeholder="Waaruit blijkt dat? Noem het bewijs, niet je gevoel."></textarea>';
+  '<textarea id="n'+i+'" rows="2" aria-label="Bewijs bij '+d.nm+'" placeholder="Waaruit blijkt dat? Noem het bewijs, niet je gevoel."></textarea>';
   $('scanrows').appendChild(el);
 });
 function scores(){return DOMEINEN.map((d,i)=>{const c=document.querySelector('input[name="d'+i+'"]:checked');return c?parseInt(c.value):null;});}
@@ -2247,21 +2253,21 @@ function resetScan(){
 /* ============ tool 2 ============ */
 function addTrap(){
   const el=document.createElement('div'); el.className='scanrow'; el.dataset.trap='1';
-  el.innerHTML='<div class="rolerow"><input type="text" placeholder="Naam van de student">'+
-    '<select style="flex:0 0 190px"><option value="">Trede kiezen</option>'+
+  el.innerHTML='<div class="rolerow"><input type="text" aria-label="Aanduiding van de student" placeholder="Bijvoorbeeld: student 1">'+
+    '<select style="flex:0 0 190px" aria-label="Trede van eigenaarschap"><option value="">Trede kiezen</option>'+
     '<option>1 Onzekerheid</option><option>2 Afhankelijkheid</option>'+
     '<option>3 Verantwoordelijkheid</option><option>4 Eigenaarschap</option></select></div>'+
     '<label class="fld" style="margin-top:12px">Waaruit blijkt dat?</label>'+
-    '<textarea rows="2" placeholder="Wat deed of zei deze student dat je op deze trede zet?"></textarea>'+
+    '<textarea rows="2" aria-label="Waaruit blijkt deze trede" placeholder="Wat deed of zei deze student dat je op deze trede zet?"></textarea>'+
     '<label class="fld">Mijn volgende zet om één trede te winnen</label>'+
-    '<textarea rows="2" placeholder="Welke context geef je erbij, en welke ruimte geef je daarna?"></textarea>';
+    '<textarea rows="2" aria-label="Mijn volgende zet om een trede te winnen" placeholder="Welke context geef je erbij, en welke ruimte geef je daarna?"></textarea>';
   $('traprows').appendChild(el);
 }
 addTrap(); addTrap();
 function copyTrap(){
   let o="Trap van eigenaarschap\n\n";
   document.querySelectorAll('[data-trap]').forEach(el=>{
-    const n=el.querySelector('input').value.trim()||"(geen naam)";
+    const n=el.querySelector('input').value.trim()||"(geen aanduiding)";
     const t=el.querySelector('select').value||"-";
     const ta=el.querySelectorAll('textarea');
     o+=n+" — trede: "+t+"\n   Blijkt uit: "+(ta[0].value.trim()||"-")+"\n   Volgende zet: "+(ta[1].value.trim()||"-")+"\n\n";
@@ -2272,8 +2278,8 @@ function copyTrap(){
 /* ============ tool 3 ============ */
 function addKV(){
   const el=document.createElement('div'); el.className='scanrow'; el.dataset.kv='1';
-  el.innerHTML='<div class="rolerow"><input type="text" placeholder="Mijn kracht"><input type="text" placeholder="Slaat door in (valkuil)"></div>'+
-    '<div class="rolerow" style="margin-top:8px"><input type="text" placeholder="Waar merk ik dat aan?"><input type="text" placeholder="Wat heb ik dan nodig?"></div>';
+  el.innerHTML='<div class="rolerow"><input type="text" aria-label="Mijn kracht" placeholder="Mijn kracht"><input type="text" aria-label="Waar deze kracht in doorslaat" placeholder="Slaat door in (valkuil)"></div>'+
+    '<div class="rolerow" style="margin-top:8px"><input type="text" aria-label="Waar ik dat aan merk" placeholder="Waar merk ik dat aan?"><input type="text" aria-label="Wat ik dan nodig heb" placeholder="Wat heb ik dan nodig?"></div>';
   $('kvrows').appendChild(el);
 }
 addKV(); addKV(); addKV();
@@ -2300,11 +2306,11 @@ function copyW(){
 /* ============ tool 5 ============ */
 function addUren(){
   const tr=document.createElement('tr'); tr.dataset.uren='1';
-  tr.innerHTML='<td><input type="text" placeholder="Naam"></td>'+
-    '<td><input type="number" min="0" step="0.5" placeholder="uur" oninput="calcUren()"></td>'+
-    '<td><input type="number" min="0" step="0.5" placeholder="uur" oninput="calcUren()"></td>'+
+  tr.innerHTML='<td><input type="text" aria-label="Aanduiding van de student" placeholder="Bijvoorbeeld: student 1"></td>'+
+    '<td><input type="number" min="0" step="0.5" aria-label="Beschikbare uren" placeholder="uur" oninput="calcUren()"></td>'+
+    '<td><input type="number" min="0" step="0.5" aria-label="Meegegeven uren" placeholder="uur" oninput="calcUren()"></td>'+
     '<td class="calc">&mdash;</td>'+
-    '<td><button class="del" onclick="this.closest(\'tr\').remove();calcUren()" title="Verwijderen">&times;</button></td>';
+    '<td><button class="del" onclick="this.closest(\'tr\').remove();calcUren()" title="Verwijderen" aria-label="Verwijder deze regel">&times;</button></td>';
   $('urenbody').appendChild(tr);
 }
 addUren(); addUren(); addUren();
@@ -2344,9 +2350,9 @@ function copyContact(){
 /* ============ tool 6 ============ */
 function addRol(){
   const el=document.createElement('div'); el.className='scanrow'; el.dataset.rol='1';
-  el.innerHTML='<div class="rolerow"><input type="text" placeholder="Rol"><input type="text" placeholder="Wie kiest deze rol"></div>'+
+  el.innerHTML='<div class="rolerow"><input type="text" aria-label="Rol" placeholder="Rol"><input type="text" aria-label="Wie kiest deze rol" placeholder="Wie kiest deze rol"></div>'+
     '<label class="fld" style="margin-top:12px">Wat mag deze persoon zelfstandig beslissen?</label>'+
-    '<input type="text" placeholder="Zonder dat hij het eerst aan jou vraagt">';
+    '<input type="text" aria-label="Wat deze persoon zelfstandig mag beslissen" placeholder="Zonder dat hij het eerst aan jou vraagt">';
   $('rolrows').appendChild(el);
 }
 addRol(); addRol(); addRol();
